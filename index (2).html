@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IntentFlow AI — Your Intent. Our Intelligence. Real Execution.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07040f;--bg2:#0c0716;--panel:rgba(255,255,255,.04);--bd:rgba(168,130,255,.22);--tx:#f4f1fb;--mu:#a69cc0;--ac:#8b5cf6;--ac2:#a855f7;--ok:#4ade80;--nav:rgba(7,4,15,.8);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f8fc;--bg2:#eef0f8;--panel:#fff;--bd:#dfe3f0;--tx:#12172b;--mu:#58627f;--nav:rgba(247,248,252,.85);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f7f8fc;--bg2:#eef0f8;--panel:#fff;--bd:#dfe3f0;--tx:#12172b;--mu:#58627f;--nav:rgba(247,248,252,.85);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07040f;--bg2:#0c0716;--panel:rgba(255,255,255,.04);--bd:rgba(168,130,255,.22);--tx:#f4f1fb;--mu:#a69cc0;--nav:rgba(7,4,15,.8);color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:60}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+nav .w{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:inline-block}
+.links{display:flex;gap:20px;margin-left:auto;font-size:14px;color:var(--mu)}
+.links a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--bd);background:var(--panel);color:var(--tx);cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ac)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.sm{padding:8px 14px;font-size:14px}
+#th{padding:8px 11px}
+section{padding:84px 0}
+.alt{background:var(--bg2)}
+.eyebrow{color:var(--ac);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.025em;margin:8px 0 14px}
+h3{margin:0 0 6px;font-size:18px}
+p{margin:0 0 12px;color:var(--mu)}
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;right:-180px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(124,108,242,.28),transparent 65%);animation:fl 14s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(-60px,50px)}}
+.g2{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.pill{font-size:13px;padding:5px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--panel);color:var(--mu)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:32px}
+ul.t{list-style:none;padding:0;margin:14px 0 0}
+ul.t li{padding:6px 0 6px 26px;position:relative;color:var(--tx);font-size:15px}
+ul.t li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.mock{border:1px solid var(--bd);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.mbar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.mbar b{width:10px;height:10px;border-radius:50%;background:var(--bd)}
+.mb{display:grid;grid-template-columns:1fr 1fr;min-height:250px}
+.mb>div{padding:14px;font-size:13px}
+.mb>div+div{border-left:1px solid var(--bd)}
+.msg{background:rgba(124,108,242,.16);border-radius:10px;padding:8px 10px;margin-bottom:10px;color:var(--tx)}
+.st{display:flex;gap:8px;align-items:center;padding:4px 0;color:var(--mu)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.vp{border:1px dashed var(--bd);border-radius:10px;height:100%;min-height:200px;display:grid;place-items:center;text-align:center;color:var(--mu);padding:10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px;counter-reset:s}
+.flow .card{padding:20px 16px;position:relative}
+.flow .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;margin-bottom:12px;font-size:14px}
+.tabs{display:flex;gap:8px;margin:26px 0 16px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:10px;border:1px solid var(--bd);background:var(--panel);color:var(--mu);font:600 14px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.ex{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:8px 0;color:var(--tx);font-size:14px}
+.cmp{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.cmp th,.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--bd)}
+.cmp th{color:var(--mu);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.cmp td:last-child{color:var(--tx);font-weight:500}
+.ov{overflow-x:auto}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.tech .card{padding:16px 18px}
+.tech b{display:block}.tech span{color:var(--mu);font-size:14px}
+details{border:1px solid var(--bd);border-radius:12px;background:var(--panel);padding:16px 20px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:10px 0 0}
+.cta{text-align:center}
+.cta .card{padding:56px 24px;background:linear-gradient(135deg,rgba(124,108,242,.22),rgba(59,130,246,.16))}
+footer{border-top:1px solid var(--bd);padding:36px 0;color:var(--mu);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fi{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.fi.in{opacity:1;transform:none}
+.note{font-size:13px;color:var(--mu);margin-top:14px}
+@media(max-width:880px){.g2,.grid3,.grid2,.tech{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.links{display:none}nav .btn.sm.hide{display:none}#th{margin-left:auto}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.mb{grid-template-columns:1fr}.mb>div+div{border-left:0;border-top:1px solid var(--bd)}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}.fi{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.stage{position:relative;perspective:1200px}
+.tilt{position:relative;z-index:1;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.chip{position:absolute;z-index:3;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--bd);backdrop-filter:blur(8px);font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--tx);box-shadow:0 12px 30px rgba(0,0,0,.3);animation:bob 5s ease-in-out infinite alternate}
+.c1{top:-18px;left:-22px}.c2{bottom:-16px;right:-14px;animation-delay:-2.5s;color:var(--ok)}
+@keyframes bob{to{transform:translateY(-10px)}}
+.cube{position:absolute;width:90px;height:90px;right:-34px;top:-64px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.cube i{position:absolute;inset:0;border:1.5px solid var(--ac);background:rgba(124,108,242,.1)}
+.cube i:nth-child(1){transform:translateZ(45px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(45px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.t3{transition:transform .15s ease-out,border-color .15s;transform-style:preserve-3d}
+.t3:hover{border-color:var(--ac);box-shadow:0 18px 40px rgba(124,108,242,.2)}
+.code{background:#070b18;color:#cdd6f4;border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin:22px 0 0;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.code .k{color:#6c7a9c}.code .s{color:#7dd3fc}
+.cur{display:inline-block;width:8px;height:16px;background:var(--ok);vertical-align:middle;margin-left:4px;animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cube,.chip,.cur{animation:none}.tilt,.t3{transition:none}}
+@media(max-width:880px){.cube{display:none}.c1{left:0}.c2{right:0}}
+
+h1,h2,h3,.logo,.btn{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(139,92,246,.18),transparent 55%),var(--bg)}
+.btn.p{background:linear-gradient(90deg,#7c3aed,#a855f7);border:0;box-shadow:0 8px 28px rgba(139,92,246,.35)}
+.btn.big{padding:14px 28px;font-size:16px}
+.logo i{background:linear-gradient(135deg,#7c3aed,#c084fc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border-radius:0}
+.links{margin:0 auto;padding:5px;border:1px solid var(--bd);border-radius:10px;background:rgba(255,255,255,.03);gap:2px}
+.links a{padding:6px 14px;border-radius:7px}
+.links a:first-child{background:rgba(255,255,255,.08);color:var(--tx);border:1px solid var(--bd)}
+#th{margin-left:12px}
+.msg{background:rgba(139,92,246,.2)}
+.hero{padding:64px 0 40px;text-align:center}
+.hero::before{right:auto;left:50%;margin-left:-320px;top:-280px;background:radial-gradient(circle,rgba(139,92,246,.3),transparent 65%)}
+.net{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #8b5cf6);pointer-events:none}
+.tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.d2{animation-delay:-1s}.d3{animation-delay:-2s}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+.c{position:relative}
+.badge{display:inline-block;padding:7px 16px;border:1px solid var(--bd);border-radius:8px;background:rgba(255,255,255,.04);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.hero h1{font-size:clamp(34px,5.6vw,60px);margin:22px auto 18px;max-width:900px}
+.sub{max-width:660px;margin:0 auto 26px;font-size:17px}
+.stage3{position:relative;display:flex;justify-content:center;align-items:flex-end;perspective:1400px;margin-top:54px;padding-bottom:30px;--mx:0;--my:0}
+.dash{width:32%;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(160deg,#160e29,#09050f);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(139,92,246,.16);overflow:hidden;font-size:11px;text-align:left;color:var(--tx);transition:transform .2s ease-out}
+.d-l{transform:rotateY(calc(26deg + var(--mx)*8deg)) rotateX(calc(var(--my)*-6deg)) rotateZ(-6deg) translateX(34px) translateY(-6px)}
+.d-r{transform:rotateY(calc(-26deg + var(--mx)*8deg)) rotateX(calc(var(--my)*-6deg)) rotateZ(6deg) translateX(-34px) translateY(-6px)}
+.d-c{width:38%;z-index:2;transform:rotateY(calc(var(--mx)*10deg)) rotateX(calc(var(--my)*-8deg)) translateY(34px)}
+.dh{display:flex;gap:5px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--bd)}
+.dh b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}.dh span{margin-left:8px;color:var(--mu);font-weight:600}
+.db{display:flex;min-height:190px}.db aside{width:30px;border-right:1px solid var(--bd);padding:10px 7px;display:flex;flex-direction:column;gap:9px}
+.db aside i{height:14px;border-radius:4px;background:rgba(139,92,246,.35)}.db aside i+i{background:rgba(255,255,255,.1)}
+.dm{flex:1;padding:12px}
+.ln{height:7px;border-radius:4px;background:rgba(255,255,255,.1);margin:8px 0}.w60{width:60%}.w80{width:80%}
+.up{border:1px dashed var(--bd);border-radius:8px;padding:12px;text-align:center;color:var(--mu);margin-bottom:10px}
+.gb{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:7px;background:linear-gradient(90deg,#7c3aed,#a855f7);font-weight:600}
+.vp2{margin-top:10px;border:1px solid var(--bd);border-radius:8px;padding:8px}
+@media(max-width:880px){.d-l,.d-r{display:none}.d-c{width:92%;transform:none}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+
+[hidden]{display:none!important}
+.links a{border:1px solid transparent}
+.links a:first-child:not(.on){background:none;border-color:transparent;color:var(--mu)}
+.links a.on{background:rgba(255,255,255,.08);color:var(--tx);border-color:var(--bd)}
+.dlayout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:80vh}
+.ds{position:sticky;top:calc(65px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 65px);overflow:auto;border-right:1px solid var(--bd);padding:36px 14px}
+.dg{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mu);padding:0 12px;margin:0 0 10px}
+.dg:not(:first-child){margin-top:34px}
+.ds a{display:block;padding:11px 12px;border-radius:10px;color:var(--mu);font-size:15px;margin-bottom:4px}
+.ds a:hover{color:var(--tx)}
+.ds a.on{background:rgba(139,92,246,.16);color:#c4b5fd;font-weight:600}
+.dc{padding:48px clamp(20px,5vw,72px) 80px;max-width:960px}
+.dc section{margin-bottom:56px}
+.dc h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(30px,4vw,42px);padding-bottom:14px;border-bottom:1px solid var(--bd);margin:0 0 22px}
+.dc p{color:var(--tx);font-size:17px;line-height:1.75}
+.callout{border:1px solid var(--bd);background:rgba(139,92,246,.1);border-radius:14px;padding:18px 22px;margin-top:20px;font-size:16px}
+.win{border:1px solid var(--bd);border-radius:14px;background:var(--bg2);overflow:hidden;margin-top:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.wh{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.wh b{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}.wh span{margin-left:10px;color:var(--mu);font-size:13px}
+.wt{display:flex;gap:8px;padding:12px 14px 0}
+.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
+.wl,.wr{padding:14px}.wl{border-right:1px solid var(--bd)}
+.wl label{display:block;font-size:12px;color:var(--mu);margin:8px 0 4px}
+.wl input,.wl textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;font:14px Inter,sans-serif}
+.wl textarea{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips .pill{cursor:pointer;color:var(--tx);font-family:inherit}
+.wl .btn{margin:4px 0 10px}
+.addr{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;margin-bottom:10px;background:var(--bg)}
+.pg{border:1px solid var(--bd);border-radius:10px;background:var(--bg);padding:16px;min-height:200px;font-size:14px;line-height:1.6}
+.pg h4{margin:0 0 8px;font-size:17px}.pg p{font-size:14px;color:var(--mu)}.pg ul{padding-left:18px;margin:6px 0}
+.pg .err{color:#fca5a5}
+.step{display:flex;gap:8px;padding:5px 0;color:var(--mu);font-size:13px;align-items:flex-start}
+.step::before{content:"○";flex:none}.step.run{color:var(--tx)}.step.run::before{content:"◔";color:var(--ac)}
+.step.ok::before{content:"●";color:var(--ok)}.step.bad{color:#fca5a5}.step.bad::before{content:"✕"}
+@media(max-width:880px){.dlayout{grid-template-columns:1fr}.ds{position:static;height:auto;display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd);padding:12px}.ds a{white-space:nowrap;margin:0}.dg{display:none}.wb{grid-template-columns:1fr}.wl{border-right:0;border-bottom:1px solid var(--bd)}
+.links{display:flex;margin:0 0 0 auto}.links a:not([href="#docs"]):not(#gh){display:none}#th{margin-left:8px}}
+
+.win2{border:1px solid var(--bd);border-radius:16px;background:var(--bg2);overflow:hidden;margin-top:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);max-width:980px}
+.win2 .wh{padding:12px 16px;gap:7px}.win2 .wh b:nth-child(1){background:#ff5f57}.win2 .wh b:nth-child(2){background:#febc2e}.win2 .wh b:nth-child(3){background:#28c840}
+.w2tabs{display:flex;gap:4px;margin-left:16px;overflow-x:auto}
+.w2tabs button,.w2s button{font:500 14px Inter,sans-serif;color:var(--mu);background:none;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;text-align:left}
+.w2tabs button.on,.w2s button.on{background:rgba(139,92,246,.2);color:#c4b5fd}
+.w2tabs button:hover,.w2s button:hover{color:var(--tx)}
+.w2b{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:380px}
+.w2s{border-right:1px solid var(--bd);padding:16px 10px}.w2s button{display:block;width:100%;padding:10px 12px;margin-bottom:2px}
+.w2main{padding:16px 18px}
+.w2top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.w2top b{margin-right:auto}
+.w2top input,#w2c input,#w2c select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 11px;font:14px Inter,sans-serif}
+.w2top input{width:170px}
+#w2c{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:14px;display:grid;gap:8px;background:rgba(139,92,246,.06)}
+#w2c .btn{justify-self:start}#w2c .chips{margin:0}
+.w2e{text-align:center;color:var(--mu);padding:70px 0;font-size:17px}
+.w2i{position:relative;border:1px solid var(--bd);border-radius:12px;padding:12px 40px 12px 14px;margin-bottom:10px;background:var(--panel)}
+.w2h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.w2h b{font-size:15px}
+.w2m{font-size:12px;color:var(--mu);margin:2px 0}.w2i p{margin:4px 0 0;font-size:14px;color:var(--tx)}
+.bd{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd)}.bd.ok{color:var(--ok)}.bd.run{color:#c4b5fd}.bd.bad{color:#fca5a5}
+.w2x{position:absolute;top:8px;right:8px;background:none;border:0;color:var(--mu);cursor:pointer;font-size:14px;padding:4px 7px;border-radius:6px}.w2x:hover{color:#fca5a5}
+@media(max-width:700px){.w2b{grid-template-columns:1fr}.w2s{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd);padding:8px}.w2s .dg{display:none}.w2s button{width:auto;white-space:nowrap}}
+
+.tech2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:24px}
+.tc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--panel)}
+.tc svg{width:28px;height:28px;flex:none}.tc b{display:block;font-size:14px;line-height:1.2}.tc span{font-size:12px;color:var(--mu)}
+.stack{margin-top:16px}.stack summary{display:inline-block;list-style:none;cursor:pointer;padding:9px 16px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);font-weight:600;font-size:14px}
+.stack summary::-webkit-details-marker{display:none}.stack summary::after{content:" ▾"}.stack[open] summary::after{content:" ▴"}
+.stack{border:0;background:none;padding:0}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.sg>div{border:1px solid var(--bd);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.sg h4{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.sg ul{margin:0;padding-left:18px;font-size:14px;color:var(--tx)}.sg li{margin:3px 0}
+.w2up{display:block;padding:9px 12px;color:var(--mu);font-size:13px;cursor:pointer;border:1px dashed var(--bd);border-radius:8px;margin-top:8px}.w2up:hover{color:var(--tx)}
+#w2p{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:14px;background:rgba(139,92,246,.06)}
+#w2p pre{margin:10px 0 0;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--tx);max-height:170px;overflow:auto}
+@media(max-width:880px){.sg{grid-template-columns:1fr}.dlayout,.wb,.w2b{grid-template-columns:minmax(0,1fr)}.dc,.wl,.wr,.w2main{min-width:0}.dc pre{max-width:100%}}
+
+footer{padding:26px 0 20px}
+footer .fr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.fl{display:flex;gap:28px}.fl a{color:var(--mu)}.fl a:hover{color:var(--tx)}
+.fb{text-align:right;color:var(--mu)}.fb a{color:var(--ac);font-weight:600}
+.fc{text-align:center;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu)}
+@media(max-width:700px){footer .fr{grid-template-columns:1fr;justify-items:center;text-align:center}.fb{text-align:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#41d1ff"/><stop offset="1" stop-color="#bd34fe"/></linearGradient><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+<nav><div class="w">
+<a href="#home" class="logo"><i></i>IntentFlow AI</a>
+<div class="links"><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#docs">Docs</a><a href="#" id="gh" data-github-url="https://github.com/aadhishraj/websiteeeeee">GitHub ↗</a></div>
+<button class="btn sm" id="th" aria-label="Toggle light or dark theme">◐</button>
+<a class="btn sm p hide" href="http://localhost:5173/" target="_blank" rel="noopener">Launch Demo</a>
+</div></nav>
+<div id="landing">
+
+<header class="hero" id="home">
+<svg class="net" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="#8b5cf6" stroke-width="1.4" opacity=".55"><polyline points="250,90 120,250 300,330"/><polyline points="40,520 180,420 330,470"/><polyline points="940,330 1090,210 1170,300"/><polyline points="880,720 1020,560 1190,470"/></g>
+<g fill="#c4b5fd"><path class="tw" d="M250 78l2.5 8.5 8.5 2.5-8.5 2.5-2.5 8.5-2.5-8.5-8.5-2.5 8.5-2.5z"/><path class="tw d2" d="M1090 196l2.5 8.5 8.5 2.5-8.5 2.5-2.5 8.5-2.5-8.5-8.5-2.5 8.5-2.5z"/><path class="tw d3" d="M120 238l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path class="tw" d="M1020 548l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></g></svg>
+<div class="w c">
+<span class="badge">AI-powered task execution platform</span>
+<h1>Your Intent. Our Intelligence.<br>Real Execution.</h1>
+<p class="sub">Experience a smarter way to interact with websites and documents. Simply describe what you want, and let IntentFlow AI understand, plan, and help execute your task.</p>
+<div class="row" style="justify-content:center"><a class="btn p big" href="#demo" data-mode="browser">Try Browser Agent</a><a class="btn big" href="#demo" data-mode="docs">Explore Document Intelligence</a></div>
+<div class="pills" style="justify-content:center"><span class="pill">Browser Automation</span><span class="pill">Document Intelligence</span><span class="pill">Natural Language AI</span></div>
+</div>
+<div class="w"><div class="stage3" id="stage">
+<div class="dash d-l"><div class="dh"><b></b><b></b><b></b><span>Browser Agent</span></div><div class="db"><aside><i></i><i></i><i></i><i></i></aside><div class="dm">
+<div class="msg">Open the About Us page and find the contact information.</div>
+<div class="st">Understanding request</div><div class="st">Creating execution plan</div><div class="st">Executing browser actions</div><div class="vp2"><div class="ln w60"></div><div class="ln"></div><div class="ln w80"></div></div></div></div></div>
+<div class="dash d-c"><div class="dh"><b></b><b></b><b></b><span>Document Agent</span></div><div class="db"><aside><i></i><i></i><i></i><i></i></aside><div class="dm">
+<div class="up">Drag and drop your file here</div>
+<div class="msg">Create a professional report from my document.</div>
+<div class="ln w80"></div><div class="ln"></div><div class="ln w60"></div><div class="ln w80"></div>
+<div class="gb">Analyze document →</div></div></div></div>
+<div class="dash d-r"><div class="dh"><b></b><b></b><b></b><span>Workflow</span></div><div class="db"><aside><i></i><i></i><i></i><i></i></aside><div class="dm">
+<div class="st">Understanding request</div><div class="st">Creating execution plan</div><div class="st">Executing browser actions</div><div class="st">Verifying outcome</div>
+<div class="ln w60" style="margin-top:12px"></div><div class="ln"></div><div class="ln w80"></div></div></div></div>
+</div><p class="note" style="text-align:center">Conceptual interface layouts, not screenshots of the running application.</p></div>
+</header>
+
+<section id="about" class="alt"><div class="w fi">
+<span class="eyebrow">About IntentFlow</span>
+<h2>Digital workflows, simplified</h2>
+<p style="max-width:760px">IntentFlow AI is an intelligent task execution platform designed to simplify digital workflows through artificial intelligence. It enables users to interact with websites and documents using natural-language instructions.</p>
+<p style="max-width:760px">By combining AI-powered reasoning, browser automation, and document intelligence, IntentFlow transforms user intent into structured workflows and meaningful results.</p>
+<div class="grid3">
+<div class="card"><h3>Understand</h3><p>Interpret natural-language instructions.</p></div>
+<div class="card"><h3>Execute</h3><p>Turn intentions into workflows.</p></div>
+<div class="card"><h3>Verify</h3><p>Check the results and report outcomes.</p></div>
+</div></div></section>
+
+<section id="features"><div class="w">
+<div class="fi"><span class="eyebrow">Core capabilities</span><h2>Two agents, one philosophy: describe what you need</h2></div>
+<div class="grid2">
+<div class="card fi"><span class="eyebrow">01 / Browser automation</span><h2 style="font-size:26px">Websites, controlled by intent.</h2>
+<p>Navigate websites, interact with page elements, and execute multi-step browser workflows using natural-language instructions.</p>
+<ul class="t"><li>Natural-language navigation</li><li>Structured task planning</li><li>Automated clicks and scrolling</li><li>Browser Back and Forward</li><li>Live browser preview</li><li>Execution status and verification</li></ul></div>
+<div class="card fi"><span class="eyebrow" style="color:var(--ac2)">02 / Document intelligence</span><h2 style="font-size:26px">Your documents. More intelligent.</h2>
+<p>Upload readable documents and transform their content into summaries, answers, reports, and structured information through natural-language instructions.</p>
+<ul class="t"><li>PDF and readable-file upload</li><li>Document content extraction</li><li>Contextual question answering</li><li>Information summarization</li><li>Customized report generation</li><li>Structured output based on source content</li></ul></div>
+</div></div></section>
+
+<section id="how" class="alt"><div class="w fi">
+<span class="eyebrow">How it works</span><h2>From instruction to verified result</h2>
+<div class="flow">
+<div class="card"><h3>Input</h3><p>The user gives an instruction or uploads a document.</p></div>
+<div class="card"><h3>Understand</h3><p>The AI interprets the user's intent and relevant context.</p></div>
+<div class="card"><h3>Plan</h3><p>The system determines the required steps and validates them.</p></div>
+<div class="card"><h3>Execute</h3><p>The browser engine or document-processing pipeline performs the task.</p></div>
+<div class="card"><h3>Verify and deliver</h3><p>The system checks the outcome and returns the result.</p></div>
+</div></div></section>
+
+<section id="demo"><div class="w fi">
+<span class="eyebrow">Live demo</span><h2>Experience IntentFlow</h2>
+<p>Choose an agent to explore its capabilities.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t-browser" aria-selected="true">Browser Agent</button>
+<button class="tab" role="tab" id="t-docs" aria-selected="false">Document Agent</button></div>
+<div class="grid2" style="margin-top:0">
+<div class="card" id="p-browser"><h3>Browser Agent</h3><p>Enter a website and provide an instruction. Watch the controlled browser as the agent works.</p>
+<div class="ex">“Open the About Us page and summarize the company.”</div>
+<div class="ex">“Find the pricing plans, compare them, and explain which is best for a small business.”</div></div>
+<div class="card" id="p-docs" hidden><h3>Document Agent</h3><p>Upload a document, then ask a question or describe the report you want.</p>
+<div class="ex">“Upload my resume and create a professional experience report.”</div>
+<div class="ex">“Analyze this document and give me a summary of the important information.”</div>
+<p class="note">Reports must stay grounded in the uploaded source. Nothing is invented.</p></div>
+<div class="card"><h3>Launch the application</h3><p>The workspace below is a layout concept. The working application opens in its own window.</p>
+<div class="row" style="margin-top:8px"><a class="btn p" id="launch" href="#" data-app-url="http://localhost:5173/">Open IntentFlow App (local) →</a></div>
+<p class="note" id="appnote">The app currently runs locally (React + FastAPI). Deploy it and add its URL in <code>data-app-url</code> to enable this button.</p></div>
+</div></div></section>
+
+<section id="workspace"><div class="w fi">
+<span class="eyebrow">Workspace preview</span><h2>A working mini workspace</h2>
+<p>Create tasks, filter them, search and delete them. This is a <b>simulation</b>: no AI model or real browser runs. Browser tasks use a fictional demo site, and document tasks use the sample document from the Docs playground.</p>
+<div class="win2" id="w2">
+<div class="wh"><b></b><b></b><b></b><div class="w2tabs"><button data-ft="all" class="on">All Tasks</button><button data-ft="b">Browser</button><button data-ft="d">Documents</button></div></div>
+<div class="w2b"><aside class="w2s"><div class="dg">Workspace</div>
+<button data-ft="all" class="on">▦ All Tasks</button><button data-ft="b">◉ Browser Agent</button><button data-ft="d">▤ Documents</button>
+<div class="dg" style="margin-top:22px">Workflows</div>
+<button data-fg="Website navigation">Website navigation</button><button data-fg="PDF analysis">PDF analysis</button><button data-fg="Report generation">Report generation</button><div class="dg" style="margin-top:22px">Files</div><div id="w2fl"></div><label class="w2up">＋ Add .txt file<input type="file" id="w2up" accept=".txt,text/plain" hidden></label></aside>
+<div class="w2main"><div class="w2top"><b id="w2n">All Tasks · 0 saved</b><input id="w2q" placeholder="Search tasks…" aria-label="Search tasks"><button class="btn p sm" id="w2a">＋ New Task</button></div>
+<div id="w2c" hidden><select id="w2t" aria-label="Agent"><option value="b">Browser Agent</option><option value="d">Document Agent</option></select><select id="w2f" aria-label="Document" hidden></select>
+<input id="w2in" placeholder="Describe what you want…" value="Open the About Us page">
+<div class="chips"><button class="pill" data-x="b|Open the About Us page">About page</button><button class="pill" data-x="b|Find the pricing plans">Pricing</button><button class="pill" data-x="d|Summarize this document">Summarize</button><button class="pill" data-x="d|Create a professional report">Report</button></div>
+<button class="btn p sm" id="w2r">Run task →</button></div>
+<div id="w2p" hidden></div><div id="w2l"></div></div></div></div></div></section>
+
+<section class="alt"><div class="w fi">
+<span class="eyebrow">Use cases</span><h2>Where IntentFlow can help</h2>
+<p>Example application areas, not claims of dedicated integrations.</p>
+<div class="grid3">
+<div class="card"><h3>E-commerce</h3><p>Find products, navigate product pages, and compare available details.</p></div>
+<div class="card"><h3>Business analysis</h3><p>Extract important details from business documents and prepare reports.</p></div>
+<div class="card"><h3>Education</h3><p>Summarize academic PDFs, explain chapters, and extract important points.</p></div>
+<div class="card"><h3>Recruitment and HR</h3><p>Analyze resumes, extract skills, and generate candidate summaries.</p></div>
+<div class="card"><h3>Research and productivity</h3><p>Navigate websites and collect relevant information for research tasks.</p></div>
+</div>
+<div class="ov"><table class="cmp"><thead><tr><th>Traditional approach</th><th>With IntentFlow</th></tr></thead><tbody>
+<tr><td>Manually navigate websites</td><td>Give natural-language instructions</td></tr>
+<tr><td>Search multiple web pages</td><td>AI helps find relevant information</td></tr>
+<tr><td>Perform repetitive browser actions</td><td>Browser automation</td></tr>
+<tr><td>Read lengthy PDF documents</td><td>Ask questions about documents</td></tr>
+<tr><td>Manually prepare reports</td><td>Generate structured reports</td></tr>
+<tr><td>Remember each step</td><td>View workflow execution</td></tr></tbody></table></div>
+</div></section>
+
+<section id="tech"><div class="w fi">
+<span class="eyebrow">Technology and architecture</span><h2>Built with modern AI technologies</h2>
+<p>An architecture combining frontend engineering, AI reasoning, backend orchestration, and browser automation.</p>
+<div class="tech2"><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#61dafb" stroke-width="1.6"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/></g><circle cx="16" cy="16" r="2.4" fill="#61dafb"/></svg><div><b>React</b><span>Frontend UI</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#3178c6"/><text x="16" y="24" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">TS</text></svg><div><b>TypeScript</b><span>Type safety</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2 6 18h8l-2 12 14-18h-8z" fill="url(#gv)"/></svg><div><b>Vite</b><span>Build tool</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="py" d="M16 3c-6 0-6 2.500-6 4.500V10h6v1H7c-2.500 0-4 2-4 5s1.500 5 4 5h2v-3c0-2 1.700-4 4-4h6c2 0 3-1.300 3-3V7.500C22 5 20 3 16 3z" fill="#3776ab"/><path d="M16 29c6 0 6-2.500 6-4.500V22h-6v-1h9c2.500 0 4-2 4-5s-1.500-5-4-5h-2v3c0 2-1.700 4-4 4h-6c-2 0-3 1.300-3 3v4.500C10 27 12 29 16 29z" fill="#ffd43b"/><circle cx="13" cy="6.500" r="1" fill="#fff"/><circle cx="19" cy="25.500" r="1" fill="#fff"/></svg><div><b>Python</b><span>Backend</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#009688"/><path d="M17 6 10 17h5l-1 9 8-12h-5z" fill="#fff"/></svg><div><b>FastAPI</b><span>API framework</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1 7 7 13 14 14-7 1-13 7-14 14-1-7-7-13-14-14C9 15 15 9 16 2z" fill="url(#gg)"/></svg><div><b>Gemini API</b><span>Primary AI model</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="#2ead33"/><path d="M12 10l11 6-11 6z" fill="#fff"/></svg><div><b>Playwright</b><span>Browser control</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10 8 2l5 5M23 10l1-8-5 5" fill="#e5e7eb"/><circle cx="16" cy="17" r="11" fill="#e5e7eb"/><circle cx="12" cy="16" r="1.600" fill="#111"/><circle cx="20" cy="16" r="1.600" fill="#111"/><ellipse cx="16" cy="21" rx="3" ry="2" fill="#111"/></svg><div><b>Ollama</b><span>Local fallback model</span></div></div><div class="tc"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="4" fill="#38bdf8"/><path d="M6 8v16c0 2.200 4.500 4 10 4s10-1.800 10-4V8c0 2.200-4.500 4-10 4S6 10.200 6 8z" fill="#0284c7"/></svg><div><b>SQLite</b><span>Audit history</span></div></div></div>
+<details class="stack"><summary>View full tech stack</summary><div class="sg">
+<div><h4>Frontend</h4><ul><li>React</li><li>TypeScript</li><li>Vite</li><li>npm workspace (dev, build, lint, preview scripts)</li></ul></div>
+<div><h4>Backend</h4><ul><li>Python</li><li>FastAPI (<code>backend.main:app</code>)</li><li>Playwright with Chromium</li><li>SQLite (audit history and demo sandbox data)</li></ul></div>
+<div><h4>AI</h4><ul><li>Google Gemini API (primary)</li><li>Ollama with llama3.1 (local fallback)</li><li>Structured workflow plans with a verification check per step</li></ul></div>
+<div><h4>Documents</h4><ul><li>PDF, DOCX and UTF-8 TXT input (10 MB limit)</li><li>PDF and DOCX export</li><li>Scanned PDFs are not OCR-processed</li></ul></div>
+<div><h4>Safety and config</h4><ul><li>Per-origin permissions, private-network blocking</li><li>Confirmation for consequential actions</li><li><code>.env</code> configuration kept out of Git</li></ul></div>
+<div><h4>Testing</h4><ul><li>Python unittest (workflow and document tests)</li></ul></div>
+</div><p class="note">Compiled from the project README. Add any other packages from your package.json and requirements.txt before presenting.</p></details>
+</div></section>
+
+<section class="alt"><div class="w fi">
+<span class="eyebrow">Security and responsible automation</span><h2>Safeguards, reliability, and honest limits</h2>
+<div class="grid3">
+<div class="card"><h3>Responsible automation</h3><ul class="t"><li>Authorization for sensitive actions</li><li>Private-network destinations blocked</li><li>No automatic financial transactions</li><li>No unauthorized form submission</li><li>Documents treated as untrusted input</li><li>API credentials stay on the server</li></ul></div>
+<div class="card"><h3>Reliability</h3><ul class="t"><li>Browser actions are verified</li><li>Failed interactions are handled</li><li>Overlays detected; cookie consent never auto-accepted</li><li>Errors reported honestly</li><li>Uploads validated</li></ul></div>
+<div class="card"><h3>Limitations</h3><ul class="t"><li>Some sites restrict automation</li><li>Dynamic layouts can change</li><li>Scanned PDFs are not OCR-processed yet</li><li>Reports depend on source quality</li><li>Ambiguous instructions can be misread</li></ul></div>
+</div></div></section>
+
+<section id="faq"><div class="w fi" style="max-width:820px">
+<span class="eyebrow">FAQ</span><h2>Questions, answered</h2>
+<details><summary>What is IntentFlow AI?</summary><p>An AI-powered task execution platform that combines browser automation and document intelligence through natural-language instructions.</p></details>
+<details><summary>How does browser automation work?</summary><p>You provide an instruction, the AI interprets it and generates a workflow, and Playwright performs the required browser interactions.</p></details>
+<details><summary>Can I upload PDF documents?</summary><p>Yes. You can ask questions, extract information, and generate customized reports from PDF, DOCX or UTF-8 TXT files up to 10 MB.</p></details>
+<details><summary>Does IntentFlow execute every action automatically?</summary><p>Not necessarily. Sensitive actions may require authorization, and certain operations may be restricted.</p></details>
+<details><summary>Which AI technology does it use?</summary><p>The project uses Google's Gemini API for understanding and task processing, with an automatic fallback to a local Ollama model if Gemini is unavailable.</p></details>
+<details><summary>Does IntentFlow verify completed tasks?</summary><p>Yes. Workflow verification checks the outcome of browser actions instead of assuming success.</p></details>
+</div></section>
+
+<section id="flows" class="alt"><div class="w fi">
+<span class="eyebrow">Docs</span><h2>How IntentFlow runs a task</h2>
+<div class="grid2">
+<div class="card"><h3>Browser Agent flow</h3><ul class="t"><li>React receives the instruction</li><li>FastAPI receives the request</li><li>Gemini interprets intent and drafts a plan</li><li>The backend validates the workflow</li><li>Playwright performs approved actions</li><li>The backend verifies the result</li><li>React shows output, status and preview</li></ul></div>
+<div class="card"><h3>Document Agent flow</h3><ul class="t"><li>React receives the uploaded document</li><li>The backend processes the file</li><li>Contents are extracted</li><li>Gemini gets relevant context plus your instruction</li><li>A response or report is generated</li><li>The frontend displays the result</li></ul></div></div>
+<pre class="code"><span class="k">// illustrative example plan, not a live API response</span>
+{
+  <span class="s">"intent"</span>: <span class="s">"find contact details"</span>,
+  <span class="s">"steps"</span>: [
+    <span class="s">"inspect current website"</span>,
+    <span class="s">"identify Contact link"</span>,
+    <span class="s">"navigate to page"</span>,
+    <span class="s">"extract visible contact info"</span>,
+    <span class="s">"verify and present"</span>
+  ]
+}<span class="cur"></span></pre>
+</div></section>
+
+<section class="cta"><div class="w fi"><div class="card">
+<h2>Ready to experience a smarter workflow?</h2>
+<p>Turn your instructions into meaningful digital actions with IntentFlow AI.</p>
+<div class="row" style="justify-content:center"><a class="btn p" href="http://localhost:5173/" target="_blank" rel="noopener">Try IntentFlow</a><a class="btn" href="#features">Explore capabilities</a></div>
+</div></div></section>
+
+</div>
+<div id="docsview" hidden><div class="dlayout">
+<aside class="ds"><div class="dg">Getting started</div>
+<a href="#docs-intro">ⓘ Introduction</a><a href="#docs-setup">⤓ Setup</a><a href="#docs-use">▷ How to Use</a>
+<div class="dg">Reference</div>
+<a href="#docs-features">⚡ Features Overview</a><a href="#docs-tips">≡ Tips &amp; Tricks</a><a href="#docs-future">◷ Future Features</a></aside>
+<article class="dc">
+<section id="docs-intro"><h2>Introduction</h2>
+<p>IntentFlow AI is an intelligent task execution platform that lets you interact with websites and documents using natural-language instructions. Instead of clicking through every page or reading every PDF yourself, you describe the outcome you want. IntentFlow understands the request, plans the steps, performs them, and verifies the result.</p>
+<p>It has two agents: the <b>Browser Agent</b>, which controls a website through Playwright, and the <b>Document Agent</b>, which analyzes uploaded documents and generates reports grounded in their content.</p>
+<div class="callout">ⓘ Sensitive actions such as purchases, sensitive form submissions and financial transactions require user authorization. Automation is controlled, not unrestricted.</div></section>
+<section id="docs-setup"><h2>Setup</h2>
+<p>IntentFlow runs locally: a React (Vite) dashboard and a Python FastAPI backend that drives Playwright. Gemini is the primary model, with an automatic fallback to a local Ollama model if Gemini is unavailable. API keys stay on the server.</p>
+<pre class="code"><span class="k"># 1. Install dependencies (from the repository root)</span>
+npm install
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+
+<span class="k"># 2. Optional local fallback model</span>
+ollama pull llama3.1
+
+<span class="k"># 3. Create .env at the project root (see .env.example)</span>
+GEMINI_API_KEY=your-gemini-api-key
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=llama3.1
+
+<span class="k"># 4. Run in two terminals</span>
+npm run backend
+npm run dev</pre>
+<p>Open the Vite URL shown in the terminal (normally <code>http://127.0.0.1:5173</code>). The browser API runs locally at <code>http://127.0.0.1:8000</code>. Keep <code>.env</code> out of Git.</p></section>
+<section id="docs-use"><h2>How to Use</h2>
+<h3>Browser Agent</h3>
+<ul class="t"><li>Enter an HTTP or HTTPS website address and choose Load Website</li><li>Type an instruction, for example “Open the About Us page”</li><li>Review the workflow plan, then watch the controlled browser act</li><li>Check the verification result and execution history</li></ul>
+<h3 style="margin-top:20px">Document Agent</h3>
+<ul class="t"><li>Upload a PDF, DOCX or UTF-8 TXT file (up to 10 MB) and review the extracted text</li><li>Ask a question, or describe the report you want</li><li>Choose Summarize, or a report type (work experience, project report, resume or custom)</li><li>Review the result, then download it as PDF or DOCX</li></ul>
+<h3 style="margin-top:20px">Try it: mini playground</h3>
+<p>A small in-browser simulation of both agents. <b>No AI model or real browser runs here.</b> It uses simple local rules on a fictional demo site and a fictional sample document, to show the workflow shape.</p>
+<div class="win"><div class="wh"><b></b><b></b><b></b><span>IntentFlow playground · simulation</span></div>
+<div class="wt"><button class="tab" id="wt-b" aria-selected="true">Browser Agent</button><button class="tab" id="wt-d" aria-selected="false">Document Agent</button></div>
+<div class="wb" id="wb"><div class="wl"><label for="bi">Website</label><input value="democo.example (fictional)" readonly><label for="bi">Instruction</label><input id="bi" value="Open the About Us page"><div class="chips"><button class="pill" data-i="Open the About Us page">About</button><button class="pill" data-i="Go to the Contact page">Contact</button><button class="pill" data-i="Find the pricing plans">Pricing</button><button class="pill" data-i="Go back">Back</button></div><button class="btn p sm" id="bgo">Execute task →</button><div id="bs"></div></div>
+<div class="wr"><div class="addr" id="addr">democo.example/</div><div class="pg" id="pg"></div></div></div>
+<div class="wb wd" id="wd" hidden><div class="wl"><label for="dt">Sample document (editable; use “Label: item | item”)</label><textarea id="dt" rows="9">Name: Sample Person (fictional)
+Summary: Software developer with three years of experience building web applications.
+Experience: Year 1 - Built internal dashboards using React. | Year 2 - Developed REST APIs in Python. | Year 3 - Led migration of a reporting tool to a new database.
+Skills: React, TypeScript, Python, FastAPI, SQL
+Achievements: Moved report generation to scheduled jobs. | Mentored two junior developers.</textarea>
+<label for="di">Instruction</label><input id="di" value="Create a professional report from this document"><div class="chips"><button class="pill" data-j="Summarize this document">Summarize</button><button class="pill" data-j="Extract key points">Key points</button><button class="pill" data-j="Create a professional report">Report</button><button class="pill" data-j="What skills are listed?">Ask: skills</button></div><button class="btn p sm" id="dgo">Analyze document →</button></div>
+<div class="wr"><div class="addr">Generated result</div><div class="pg" id="dout"></div></div></div>
+</div></section>
+<section id="docs-features"><h2>Features Overview</h2>
+<ul class="t"><li>AI-powered browser automation</li><li>Natural-language intent understanding</li><li>Intelligent workflow planning</li><li>Live browser preview</li><li>Document Intelligence: summaries, answers and custom reports</li><li>Workflow tracking and execution status</li><li>Error handling and recovery</li><li>Action permissions and safeguards</li></ul></section>
+<section id="docs-tips"><h2>Tips &amp; Tricks</h2>
+<ul class="t"><li>Be specific: “Open the Contact page and list the email address” works better than “find stuff”.</li><li>Use predictable websites for demonstrations. Third-party interfaces change.</li><li>Use PDFs with selectable text. Scanned PDFs are not OCR-processed yet.</li><li>Ask for the report structure you want; different documents can get different instructions.</li><li>Report quality depends on the source document. Reports should never add experience that isn't in it.</li></ul></section>
+<section id="docs-future"><h2>Future Features</h2>
+<p>No roadmap has been committed yet. Based on the known limitations, these are candidate areas, not promises:</p>
+<ul class="t"><li>OCR support for scanned PDFs</li><li>More robust handling of consent banners and overlays</li><li>Wider browser-automation coverage on dynamic sites</li></ul></section>
+</article></div></div>
+<footer><div class="w fr"><a href="#home" class="logo"><i></i>IntentFlow AI</a><div class="fl"><a href="https://github.com/aadhishraj/websiteeeeee" target="_blank" rel="noopener">GitHub</a><a href="#docs">Docs</a><a href="#features">Features</a></div><div class="fb">Built by <a href="https://github.com/aadhishraj" target="_blank" rel="noopener">Aadhish Raj</a></div></div><p class="fc">© 2026 IntentFlow AI. All rights reserved.</p></footer>
+
+<script>
+(function(){
+var r=document.documentElement;
+try{var s=localStorage.getItem("if-theme");if(s)r.setAttribute("data-theme",s)}catch(e){}
+document.getElementById("th").onclick=function(){
+var dark=r.getAttribute("data-theme")?r.getAttribute("data-theme")==="dark":!matchMedia("(prefers-color-scheme:light)").matches;
+var n=dark?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("if-theme",n)}catch(e){}};
+function mode(m){["browser","docs"].forEach(function(k){
+document.getElementById("t-"+k).setAttribute("aria-selected",k===m);
+document.getElementById("p-"+k).hidden=k!==m})}
+document.getElementById("t-browser").onclick=function(){mode("browser")};
+document.getElementById("t-docs").onclick=function(){mode("docs")};
+document.querySelectorAll("[data-mode]").forEach(function(a){a.addEventListener("click",function(){mode(a.dataset.mode)})});
+var L=document.getElementById("launch"),u=L.getAttribute("data-app-url");
+if(u){L.href=u;L.target="_blank";L.rel="noopener";document.getElementById("appnote").textContent="Opens the app on your own computer. Start it first with npm run backend and npm run dev."}
+else{L.addEventListener("click",function(e){e.preventDefault()});L.style.opacity=".55"}
+var G=document.getElementById("gh"),gu=G.getAttribute("data-github-url");
+if(gu){G.href=gu;G.target="_blank";G.rel="noopener"}else{G.addEventListener("click",function(e){e.preventDefault()});G.style.opacity=".6";G.title="Add your repo URL in data-github-url"}
+var fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(fine){
+var st=document.getElementById("stage"),hr=document.querySelector(".hero");
+hr.addEventListener("pointermove",function(e){var b=hr.getBoundingClientRect();st.style.setProperty("--mx",((e.clientX-b.left)/b.width-.5).toFixed(3));st.style.setProperty("--my",((e.clientY-b.top)/b.height-.5).toFixed(3))});
+hr.addEventListener("pointerleave",function(){st.style.setProperty("--mx",0);st.style.setProperty("--my",0)});
+document.querySelectorAll(".grid2 .card,.grid3 .card,.tech .card,.flow .card").forEach(function(c){c.classList.add("t3");
+c.addEventListener("pointermove",function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transition="transform .08s linear";c.style.transform="perspective(800px) rotateY("+(x*8)+"deg) rotateX("+(-y*8)+"deg) translateZ(6px)"});
+c.addEventListener("pointerleave",function(){c.style.transition="";c.style.transform=""})})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".fi").forEach(function(el){io.observe(el)});
+
+var Lnd=document.getElementById("landing"),Dv=document.getElementById("docsview"),nl=document.querySelectorAll(".links a"),secs=["docs-intro","docs-setup","docs-use","docs-features","docs-tips","docs-future"];
+function mark(){if(Dv.hidden)return;var c=secs[0];secs.forEach(function(i){if(document.getElementById(i).getBoundingClientRect().top<150)c=i});document.querySelectorAll(".ds a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+c)})}
+function route(){var h=location.hash.slice(1),d=h.indexOf("docs")===0;Lnd.hidden=d;Dv.hidden=!d;
+nl.forEach(function(a){var r=a.getAttribute("href");a.classList.toggle("on",d?r==="#docs":(!h||h==="home")&&r==="#home")});
+requestAnimationFrame(function(){var t=(h&&h!=="docs")?document.getElementById(h):null;if(t)t.scrollIntoView();else window.scrollTo(0,0);mark()})}
+addEventListener("hashchange",route);addEventListener("scroll",mark);route();
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var W=document.getElementById("wb"),D=document.getElementById("wd");
+document.getElementById("wt-b").onclick=function(){W.hidden=false;D.hidden=true;this.setAttribute("aria-selected","true");document.getElementById("wt-d").setAttribute("aria-selected","false")};
+document.getElementById("wt-d").onclick=function(){W.hidden=true;D.hidden=false;this.setAttribute("aria-selected","true");document.getElementById("wt-b").setAttribute("aria-selected","false")};
+var SITE={home:["/","Welcome to Demo Co","A fictional company site used only for this simulation.",["Home","About Us","Contact","Pricing"]],
+about:["/about","About Us","Demo Co is a fictional company. This page exists only to demonstrate navigation.",["Founded in a made-up year","Team: placeholder"]],
+contact:["/contact","Contact","Demo contact details (fictional).",["Email: hello@democo.example","Phone: not provided"]],
+pricing:["/pricing","Pricing","Fictional plans for demonstration.",["Starter: for individuals","Team: for small groups"]]};
+var cur="home",hist=["home"],busy=false;
+function show(k){cur=k;var d=SITE[k],pg=document.getElementById("pg");document.getElementById("addr").textContent="democo.example"+d[0];pg.textContent="";pg.appendChild(E("h4","",d[1]));pg.appendChild(E("p","",d[2]));var u=E("ul");d[3].forEach(function(x){u.appendChild(E("li","",x))});pg.appendChild(u)}
+show("home");
+function target(t){t=t.toLowerCase();if(/back|previous/.test(t))return"back";if(/about/.test(t))return"about";if(/contact/.test(t))return"contact";if(/pric|plan/.test(t))return"pricing";if(/home/.test(t))return"home";return null}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){document.getElementById("bi").value=b.dataset.i}});
+document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){document.getElementById("di").value=b.dataset.j}});
+document.getElementById("bgo").onclick=function(){if(busy)return;busy=true;var t=target(document.getElementById("bi").value),box=document.getElementById("bs");box.textContent="";
+var names=["Understanding request","Creating execution plan","Executing browser actions","Verifying outcome"],el=names.map(function(n){var e=E("div","step",n);box.appendChild(e);return e}),i=0;
+function nx(){if(i>0)el[i-1].className="step ok";if(i===4){busy=false;return}el[i].className="step run";
+if(i===1){el[1].textContent="Plan: "+(t?(t==="back"?"go to previous page":"locate link, click, load "+t):"no matching action")}
+if(i===2){if(!t){el[2].className="step bad";el[2].textContent="Could not map this instruction to a known page. Nothing was executed.";busy=false;return}
+if(t==="back"){hist.pop();show(hist[hist.length-1]||"home");if(!hist.length)hist=["home"]}else{hist.push(t);show(t)}}
+if(i===3){el[3].textContent="Verifying: page title matches “"+SITE[cur][1]+"”"}
+i++;setTimeout(nx,650)}
+nx()};
+document.getElementById("dgo").onclick=function(){var out=document.getElementById("dout"),ins=document.getElementById("di").value.trim().toLowerCase(),L={};out.textContent="";
+document.getElementById("dt").value.split("\n").forEach(function(l){var m=l.match(/^([A-Za-z ]+):\s*(.+)$/);if(m)L[m[1].trim().toLowerCase()]=m[2].split("|").map(function(x){return x.trim()}).filter(Boolean)});
+var all=Object.keys(L);if(!all.length){out.appendChild(E("p","err","No “Label: item” lines found in the document."));return}
+function sec(title,key){out.appendChild(E("h4","",title));if(L[key]){var u=E("ul");L[key].forEach(function(x){u.appendChild(E("li","",x))});out.appendChild(u)}else out.appendChild(E("p","","Not found in document."))}
+if(/report/.test(ins)){sec("Professional summary","summary");sec("Work experience","experience");sec("Skills and expertise","skills");sec("Major achievements","achievements");out.appendChild(E("p","","Built only from the text above. Nothing was added."))}
+else if(/key|extract|important/.test(ins)){all.forEach(function(k){if(k!=="name")sec(k.charAt(0).toUpperCase()+k.slice(1),k)})}
+else if(/summar/.test(ins)){sec("Summary","summary");out.appendChild(E("p","","Sections found: "+all.join(", ")+"."))}
+else{var w=ins.replace(/[^a-z ]/g,"").split(" ").filter(function(x){return x.length>3&&!/what|which|listed|does|have|document|this|that/.test(x)}),hit=[];
+all.forEach(function(k){if(w.some(function(x){return k.indexOf(x)>-1||k.indexOf(x.replace(/s$/,""))>-1}))hit.push(k)});
+if(hit.length)hit.forEach(function(k){sec(k.charAt(0).toUpperCase()+k.slice(1),k)});else out.appendChild(E("p","err","No answer found in the document."))}};
+
+var FILES=[{n:"experience.pdf",t:"Name: Sample Person (fictional)\nSummary: Software developer with three years of experience building web applications.\nExperience: Year 1 - Built internal dashboards using React. | Year 2 - Developed REST APIs in Python. | Year 3 - Led migration of a reporting tool to a new database.\nSkills: React, TypeScript, Python, FastAPI, SQL\nAchievements: Moved report generation to scheduled jobs. | Mentored two junior developers."},
+{n:"project_report.docx",t:"Name: Ticket Tracker (fictional)\nSummary: Internal tool that tracks support tickets for a small team.\nGoals: Reduce manual ticket sorting | Give a weekly overview\nWork done: Built the ticket list view | Added tag filters | Wrote basic tests\nSkills: React, Python, SQL"},
+{n:"study_notes.txt",t:"Name: Browser basics (fictional)\nSummary: Short notes on how browsers load pages.\nKey ideas: HTML is parsed into a DOM | CSS and JS can change the page after load | Links trigger navigation"}];
+var T=[],F={t:"all",g:"",q:""},$=function(i){return document.getElementById(i)};
+function prs(tx){var L={};(tx||$("dt").value).split("\n").forEach(function(l){var m=l.match(/^([A-Za-z ]+):\s*(.+)$/);if(m)L[m[1].trim().toLowerCase()]=m[2].split("|").map(function(x){return x.trim()}).filter(Boolean)});return L}
+function draw(){var l=$("w2l");l.textContent="";
+var v=T.filter(function(x){return(F.t==="all"||x.t===F.t)&&(!F.g||x.g===F.g)&&x.i.toLowerCase().indexOf(F.q)>-1});
+$("w2n").textContent=(F.g||{all:"All Tasks",b:"Browser Agent",d:"Documents"}[F.t])+" · "+v.length+" saved";
+document.querySelectorAll("#w2 [data-ft]").forEach(function(b){b.classList.toggle("on",!F.g&&b.dataset.ft===F.t)});
+document.querySelectorAll("#w2 [data-fg]").forEach(function(b){b.classList.toggle("on",b.dataset.fg===F.g)});
+if(!v.length)l.appendChild(E("div","w2e","No tasks found"));
+v.forEach(function(x){var c=E("div","w2i"),h=E("div","w2h");h.appendChild(E("b","",x.i));h.appendChild(E("span","bd "+x.s,x.s==="run"?"Running":x.s==="ok"?"Completed":"Failed"));c.appendChild(h);
+c.appendChild(E("div","w2m",(x.t==="b"?"Browser Agent":"Document Agent")+(x.g?" · "+x.g:"")+(x.f?" · "+x.f:"")));c.appendChild(E("p","",x.r||"Working…"));
+var d=E("button","w2x","✕");d.setAttribute("aria-label","Delete task");d.onclick=function(){T=T.filter(function(y){return y!==x});draw()};c.appendChild(d);l.appendChild(c)})}
+document.querySelectorAll("#w2 [data-ft]").forEach(function(b){b.onclick=function(){F.t=b.dataset.ft;F.g="";draw()}});
+document.querySelectorAll("#w2 [data-fg]").forEach(function(b){b.onclick=function(){F.t="all";F.g=b.dataset.fg;draw()}});
+$("w2q").oninput=function(){F.q=this.value.toLowerCase();draw()};
+$("w2a").onclick=function(){$("w2c").hidden=!$("w2c").hidden};
+document.querySelectorAll("[data-x]").forEach(function(b){b.onclick=function(){var p=b.dataset.x.split("|");$("w2t").value=p[0];$("w2f").hidden=p[0]!=="d";$("w2in").value=p[1]}});
+$("w2r").onclick=function(){var ins=$("w2in").value.trim();if(!ins)return;var typ=$("w2t").value,x={i:ins,t:typ,s:"run",g:typ==="b"?"Website navigation":(/report/i.test(ins)?"Report generation":"PDF analysis"),fi:+$("w2f").value,f:typ==="d"?FILES[+$("w2f").value].n:"",r:""};
+T.unshift(x);F.t="all";F.g="";F.q="";$("w2q").value="";$("w2c").hidden=true;draw();
+setTimeout(function(){
+if(typ==="b"){var tg=target(ins);if(!tg){x.s="bad";x.r="Could not map this instruction to a known page. Nothing was executed."}else{x.s="ok";x.r=tg==="back"?"Went back to the previous page. Page title verified.":"Opened democo.example"+SITE[tg][0]+" and verified the page title “"+SITE[tg][1]+"”."}}
+else{var L=prs(FILES[x.fi].t),k=Object.keys(L);if(!k.length){x.s="bad";x.r="No “Label: item” lines found in the sample document."}
+else if(/report/i.test(ins)){x.s="ok";x.r="Report built only from the sample document. Sections: "+k.filter(function(a){return a!=="name"}).join(", ")+"."}
+else if(/key|extract|important/i.test(ins)){x.s="ok";x.r="Key points: "+k.filter(function(a){return a!=="name"}).reduce(function(n,a){return n+L[a].length},0)+" items across "+(k.length-(L.name?1:0))+" sections."}
+else{x.s="ok";x.r=L.summary?L.summary[0]:"No summary found in the document."}}
+draw()},900)};
+$("w2t").onchange=function(){$("w2f").hidden=this.value!=="d"};
+function renderFiles(){var c=$("w2fl"),sl=$("w2f");c.textContent="";sl.textContent="";FILES.forEach(function(f,i){var b=E("button","","▤ "+f.n);b.onclick=function(){showFile(i)};c.appendChild(b);var o=E("option","",f.n);o.value=i;sl.appendChild(o)})}
+function showFile(i){var p=$("w2p"),f=FILES[i];p.textContent="";p.hidden=false;var h=E("div","w2h");h.appendChild(E("b","",f.n));h.appendChild(E("span","bd",f.u?"Uploaded (stays in your browser)":"Sample file (fictional)"));p.appendChild(h);p.appendChild(E("pre","",f.t));
+var u=E("button","btn p sm","Use in a Document task");u.onclick=function(){$("w2c").hidden=false;$("w2t").value="d";$("w2f").hidden=false;$("w2f").value=i;$("w2in").value="Summarize this document";p.hidden=true};
+var x=E("button","btn sm","Close");x.onclick=function(){p.hidden=true};var r=E("div","row");r.style.marginTop="10px";r.appendChild(u);r.appendChild(x);p.appendChild(r)}
+$("w2up").onchange=function(){var f=this.files[0];if(!f)return;if(f.size>200000){var p=$("w2p");p.hidden=false;p.textContent="That file is over 200 KB. This demo only accepts small .txt files.";this.value="";return}
+var rd=new FileReader();rd.onload=function(){FILES.push({n:f.name,t:String(rd.result),u:1});renderFiles();showFile(FILES.length-1)};rd.readAsText(f);this.value=""};
+renderFiles();draw();
+})();
+</script>
+</body>
+</html>
